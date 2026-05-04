@@ -1,26 +1,53 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <WelcomePage></WelcomePage>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import WelcomePage from './components/WelcomePage.vue';
 
 export default {
   name: 'App',
+  data: function () {
+    return {
+    }
+  },
   components: {
-    HelloWorld
+    WelcomePage,
+  },
+  methods: {
+
+  },
+  mounted() {
+    this.$store.dispatch('loadFirebaseNewLastOne');
+    this.$store.dispatch('loadFirebaseAllRate');
+    
   }
 }
 </script>
 
-<style>
+<style >
+body {
+  min-width: 320px;
+  background: #f3f7f8;
+}
+
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  margin: 0 auto;
+  padding: 0px;
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  background: #fff;
+}
+
+@media (min-width: 1024px) {
+  body {
+    background: #eaf4f5;
+  }
+
+  #app {
+    box-shadow: 0 24px 70px rgba(0, 70, 78, 0.12);
+  }
 }
 </style>

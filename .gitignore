@@ -1,17 +1,33 @@
+# macOS
 .DS_Store
-node_modules
-/dist
 
+# dependencies
+node_modules/
+
+# production build
+/dist/
 
 # local env files
-.env.local
-.env.*.local
+.env
+.env.*
+!.env.example
+
+# credentials / service account keys
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+firebase-service-account*.json
 
 # Log files
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# caches / coverage
+.cache/
+.eslintcache
+coverage/
 
 # Editor directories and files
 .idea
